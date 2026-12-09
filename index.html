@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#18372c">
+  <meta name="description" content="Follow the 365-day chronological Bible reading plan with daily passages and New Living Translation audio.">
+  <title>The Chronological Bible</title>
+  <link rel="stylesheet" href="style.css?v=calendar-weekdays">
+  <script src="plan.js" defer></script>
+  <script src="app.js?v=calendar-weekdays" defer></script>
+</head>
+<body>
+  <header class="header">
+    <div class="shell header-inner">
+      <a class="brand" href="./"><span class="book-icon" aria-hidden="true"></span>The Chronological Bible</a>
+      <nav aria-label="Site">
+        <a href="#calendar">Calendar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <noscript><p>This calendar needs JavaScript. <a href="https://www.bible.com/bible/116/GEN.1.NLT">Open the NLT reader in YouVersion.</a></p></noscript>
+    <div class="layout">
+      <div class="daily">
+        <section class="hero" aria-labelledby="date-title">
+          <p class="day-count" id="day-count">365-day reading plan</p>
+          <h1 id="date-title" aria-live="polite">Daily reading</h1>
+          <p class="hero-reference" id="hero-reference"></p>
+          <div class="day-nav" aria-label="Reading date">
+            <button id="previous" type="button">Previous day</button>
+            <button id="next" type="button">Next day</button>
+            <button id="today" type="button">Today</button>
+          </div>
+        </section>
+
+        <section class="reading-panel" aria-labelledby="reading-title">
+          <div class="section-heading">
+            <h2 id="reading-title">Read &amp; listen</h2>
+            <p>Open a chapter in the YouVersion NLT reader and use its audio control to listen.</p>
+          </div>
+          <ol id="passages" class="passages"></ol>
+          <div class="reading-footer">
+            <label class="complete"><input type="checkbox" id="complete"> Mark this day complete</label>
+          </div>
+        </section>
+      </div>
+
+      <aside class="sidebar" aria-label="Reading tools">
+        <section class="side-card" id="calendar" aria-labelledby="calendar-title">
+          <h2 id="calendar-title">Reading calendar</h2>
+          <label for="month" class="visually-hidden">Calendar month</label>
+          <select id="month"></select>
+          <div class="weekday-grid" aria-hidden="true">
+            <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+          </div>
+          <div class="date-grid" id="date-grid" role="group" aria-label="Days of the month"></div>
+        </section>
+
+        <section class="side-card progress-card" aria-labelledby="progress-title">
+          <h2 id="progress-title">Your progress</h2>
+          <p class="progress-copy"><strong id="progress-count">0</strong> of 365 days complete</p>
+          <progress id="progress" aria-label="Completed days" value="0" max="365"></progress>
+        </section>
+      </aside>
+    </div>
+
+    <footer>
+      <p>Reading schedule from Bible In A Year Online.</p>
+    </footer>
+  </main>
+</body>
+</html>
