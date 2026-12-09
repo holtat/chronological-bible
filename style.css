@@ -86,6 +86,18 @@ h2 { color: var(--deep); line-height: 1.1; font-size: 1.65rem; letter-spacing: -
 .date-grid button[aria-current="date"] { background: var(--green); color: white; border-color: var(--green); }
 .progress-copy { color: var(--muted); font-size: .93rem; }
 .progress-copy strong { color: var(--green); }
+.reset-progress {
+  display: block;
+  margin-top: .6rem;
+  padding: .4rem .65rem;
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+  background: var(--card);
+  color: var(--green);
+  font-size: .88rem;
+}
+.reset-progress:hover:enabled { background: #e9eee7; }
+.reset-progress:disabled { cursor: default; opacity: .55; }
 progress { width: 100%; height: .6rem; border: 0; border-radius: 1rem; background: #e7e4d9; accent-color: var(--green); overflow: hidden; }
 progress::-webkit-progress-bar { background: #e7e4d9; }
 progress::-webkit-progress-value { background: var(--green); }

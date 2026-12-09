@@ -21,9 +21,9 @@
   <meta name="twitter:image" content="https://holtat.github.io/chronological-bible/social-card.jpg">
   <meta name="twitter:image:alt" content="The Chronological Bible, 365-day reading plan, beside an open Bible on dark green cloth.">
   <title>The Chronological Bible</title>
-  <link rel="stylesheet" href="style.css?v=calendar-weekdays">
+  <link rel="stylesheet" href="style.css?v=progress-reset">
   <script src="plan.js" defer></script>
-  <script src="app.js?v=calendar-weekdays" defer></script>
+  <script src="app.js?v=progress-reset" defer></script>
 </head>
 <body>
   <header class="header">
@@ -75,8 +75,9 @@
 
         <section class="side-card progress-card" aria-labelledby="progress-title">
           <h2 id="progress-title">Your progress</h2>
-          <p class="progress-copy"><strong id="progress-count">0</strong> of 365 days complete</p>
+          <p class="progress-copy" aria-live="polite"><strong id="progress-count">0</strong> of 365 days complete</p>
           <progress id="progress" aria-label="Completed days" value="0" max="365"></progress>
+          <button type="button" class="reset-progress" id="reset-progress" disabled>Reset progress</button>
         </section>
       </aside>
     </div>

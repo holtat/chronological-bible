@@ -76,11 +76,11 @@ function passageRow([id, range]) {
   return row;
 }
 
-const completed = readProgress();
+let completed = readProgress();
 const selector = byId('month');
 const grid = byId('date-grid');
 for (const [index, name] of months.entries()) {
-  selector.add(new Option(name + ' ' + calendarYear, pad(index + 1)));
+  selector.add(new Option(name, pad(index + 1)));
 }
 
 let selected = selectedFromUrl();
@@ -123,6 +123,7 @@ function renderProgress() {
   byId('complete').checked = completed.has(selected);
   byId('progress').value = completed.size;
   byId('progress-count').textContent = completed.size;
+  byId('reset-progress').disabled = completed.size === 0;
 }
 
 function renderDay(restoreCalendarFocus = false) {
@@ -173,6 +174,23 @@ byId('complete').addEventListener('change', (event) => {
   } catch {
     // Progress remains available for the current visit.
   }
+  renderProgress();
+  renderCalendar();
+});
+byId('reset-progress').addEventListener('click', () => {
+  if (!completed.size || !window.confirm('Clear all completed reading days saved in this browser?')) return;
+  try {
+    localStorage.removeItem(storageKey);
+  } catch {
+    // Clear progress for the current visit when browser storage is unavailable.
+  }
+  completed.clear();
+  renderProgress();
+  renderCalendar();
+});
+window.addEventListener('storage', (event) => {
+  if (event.storageArea !== localStorage || (event.key !== storageKey && event.key !== null)) return;
+  completed = readProgress();
   renderProgress();
   renderCalendar();
 });
